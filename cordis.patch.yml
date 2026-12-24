@@ -1,0 +1,6 @@
+# Adds the dsh-wallpaper Host/Client plugin row to a DSH profile.
+# The plugin has no Cordis config fields: user settings live in its own state
+# file under $DSH_HOME/dsh-wallpaper/, written only through its own routes.
+- insert:
+    - id: dsh-wallpaper
+      name: dsh-wallpaper

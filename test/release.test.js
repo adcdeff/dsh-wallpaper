@@ -1,0 +1,153 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { before, describe, it } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const text = path => readFileSync(join(root, path), 'utf8')
+const json = path => JSON.parse(text(path))
+let manifest
+
+before(() => {
+  manifest = json('package.json')
+})
+
+describe('public release metadata', () => {
+  it('uses dsh-wallpaper consistently as package name, repository name and plugin identifier', async () => {
+    assert.equal(manifest.name, 'dsh-wallpaper')
+    assert.equal(manifest.repository.url, 'git+https://github.com/adcdeff/dsh-wallpaper.git')
+    assert.equal(manifest.bugs.url, 'https://github.com/adcdeff/dsh-wallpaper/issues')
+    assert.equal(manifest.homepage, 'https://github.com/adcdeff/dsh-wallpaper#readme')
+
+    const patch = text('cordis.patch.yml')
+    assert.match(patch, /^\s*- insert:\s*$/m)
+    assert.match(patch, /^\s*- id: dsh-wallpaper\s*$/m)
+    assert.match(patch, /^\s+name: dsh-wallpaper\s*$/m)
+
+    const host = text('index.js')
+    assert.match(host, /^export const name = 'dsh-wallpaper'$/m)
+    assert.match(host, /\[dsh-wallpaper\]/)
+
+    const client = text('client.js')
+    assert.match(client, /^\s+id: 'dsh-wallpaper',$/m)
+    assert.match(client, /^\s+const NS = 'dsh-wallpaper'$/m)
+    assert.match(client, /^\s+const PANEL_ID = 'dsh-wallpaper'$/m)
+    const routes = /const ROUTES = Object\.freeze\(\{([\s\S]*?)\n\s*\}\)/.exec(client)?.[1] ?? ''
+    const prefixes = [...routes.matchAll(/:\s*'([^']+)'/g)].map(match => match[1])
+    assert.equal(prefixes.length, 13)
+    assert.ok(prefixes.every(route => route.startsWith('/dsh-wallpaper/')), 'every client route must use the dsh-wallpaper prefix')
+
+    const { name } = (await import('../index.js'))
+    assert.equal(name, 'dsh-wallpaper')
+  })
+
+  it('ships a complete, dependency-free DSH bundle manifest for the verified runtime', () => {
+    assert.equal(manifest.version, '0.13.3')
+    assert.equal(manifest.private, true)
+    assert.equal(manifest.type, 'module')
+    assert.equal(manifest.license, 'MIT')
+    assert.equal(manifest.dependencies, undefined)
+    assert.equal(manifest.optionalDependencies, undefined)
+    assert.equal(manifest.peerDependencies, undefined)
+    assert.equal(manifest.engines.node, '>=22')
+    assert.equal(manifest.engines.dsh, '^0.4.0-alpha.1')
+    assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
+    assert.equal(manifest.dsh.client.platform, 'web')
+    assert.equal(manifest.dsh.client.immediately, true)
+    assert.deepEqual(manifest.dsh.client.inject, [
+      '@deepseek-ai/dsh-client-ui-theme',
+      '@deepseek-ai/dsh-client-ui-layout',
+      '@deepseek-ai/dsh-client-ui-settings',
+      '@deepseek-ai/dsh-client-ui-workspace',
+    ])
+    assert.equal(manifest.exports['.'], './index.js')
+    assert.equal(manifest.exports['./client'], './client.js')
+    assert.equal(manifest.exports['./locale/*.json'], './locale/*.json')
+    assert.equal(manifest.exports['./icon'], './icon.svg')
+    assert.equal(manifest.exports['./package.json'], './package.json')
+
+    for (const entry of ['index.js', 'lib', 'client.js', 'cordis.patch.yml', 'vendor', 'locale/*.json', 'docs', 'icon.svg', 'README.md', 'README.en.md', 'README.zh.md', 'LICENSE', 'CHANGELOG.md']) {
+      assert.ok(manifest.files.includes(entry), `package files must include ${entry}`)
+    }
+    assert.equal(statSync(join(root, 'icon.svg')).size <= 256 * 1024, true)
+    assert.match(text('vendor/WebWallGL-LICENSE-MIT.txt'), /^MIT License/)
+    assert.match(text('.github/workflows/ci.yml'), /runs-on: windows-latest/)
+    assert.match(text('.github/workflows/ci.yml'), /node: \[22, 24\]/)
+    assert.equal(text('LICENSE').includes('Copyright (c) 2026 dsh-wallpaper contributors'), true)
+  })
+
+  it('keeps public metadata concise, plain-text and Chinese-first with English localization', () => {
+    const zh = json('locale/zh.json').meta
+    const en = json('locale/en.json').meta
+    assert.equal(zh.title, '壁纸')
+    assert.equal(en.title, 'Wallpaper')
+    assert.match(zh.description, /[\u3400-\u9fff]/)
+    assert.match(en.description, /^[\x00-\x7F]+$/)
+    assert.ok(zh.description.length <= 600)
+    assert.ok(en.description.length <= 700)
+    for (const value of [manifest.description, zh.description, en.description]) {
+      assert.equal(typeof value, 'string')
+      assert.ok(value.length >= 40)
+      assert.doesNotMatch(value, /[<>]|https?:\/\//)
+    }
+    assert.match(manifest.description, /[\u3400-\u9fff]/)
+    assert.match(zh.description, /默认关闭/)
+    assert.match(zh.description, /仅支持 Windows/)
+    assert.match(en.description, /off by default/)
+    assert.match(en.description, /Windows only/)
+    assert.equal(zh.detail, undefined)
+    assert.equal(en.detail, undefined)
+
+    const chineseReadme = text('README.md')
+    const englishReadme = text('README.en.md')
+    assert.match(chineseReadme, /^# dsh-wallpaper\n\n\[English\]\(README\.en\.md\) \| 简体中文/)
+    assert.match(chineseReadme, /默认文档为简体中文/)
+    assert.match(englishReadme, /^# dsh-wallpaper\n\nEnglish \| \[简体中文\]\(README\.md\)/)
+    assert.match(englishReadme, /Simplified Chinese is the default project language/)
+    assert.match(text('README.zh.md'), /\[README\.md\]\(README\.md\)/)
+  })
+
+  it('ships exactly the five supplied screenshots as full-HD PNG previews and links them locally', () => {
+    const expected = {
+      '01-sakura-background.png': '54e629ef3fbc305da066ec9a68422a7d6245a4e04c66624b2c827546c2ca0872',
+      '02-wallpaper-library.png': '3c984deef9a5fc681c093a6d92c13cadcd1ccacef272639e6d042b56cad994f1',
+      '03-wallpaper-settings.png': 'a00217a903a6f849ca9379bac10d750500c93b19c8dbd82b090a20e9e87fc6f8',
+      '04-sky-background.png': 'b1259f49786d1dc507a8df78c4472741e91aed04d30ce8db5a00cc4acaf221a5',
+      '05-starfall-background.png': '8d6c3be11dcbf474ad38064a8e104b6f86d11dccbad7ef92899d440c68074e65',
+    }
+    assert.deepEqual(readdirSync(join(root, 'docs/previews')).sort(), Object.keys(expected).sort())
+
+    for (const [name, hash] of Object.entries(expected)) {
+      const file = join(root, 'docs/previews', name)
+      const bytes = readFileSync(file)
+      assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${name} PNG signature`)
+      assert.equal(bytes.subarray(12, 16).toString('ascii'), 'IHDR', `${name} IHDR`)
+      assert.equal(bytes.readUInt32BE(16), 1920, `${name} width`)
+      assert.equal(bytes.readUInt32BE(20), 1080, `${name} height`)
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, `${name} content hash`)
+      assert.ok(statSync(file).size > 1024 * 1024, `${name} should remain the full-resolution screenshot`)
+    }
+
+    for (const doc of ['README.md', 'README.en.md']) {
+      const source = text(doc)
+      for (const name of Object.keys(expected)) {
+        const image = new RegExp(`!\\[([^\\]]+)\\]\\(docs/previews/${name.replace('.', '\\.')}\\)`).exec(source)
+        assert.ok(image, `${doc} must embed ${name}`)
+        assert.ok(image[1].length >= 8, `${doc} must provide meaningful alt text for ${name}`)
+      }
+    }
+  })
+
+  it('keeps relative documentation links valid', () => {
+    for (const doc of ['README.md', 'README.en.md', 'README.zh.md', 'CHANGELOG.md']) {
+      const source = text(doc)
+      for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
+        const target = match[1].trim().split('#')[0].split('?')[0]
+        if (target === '' || /^(?:https?:|mailto:)/i.test(target)) continue
+        assert.equal(existsSync(join(root, decodeURIComponent(target))), true, `${doc}: missing local link target ${target}`)
+      }
+    }
+  })
+})

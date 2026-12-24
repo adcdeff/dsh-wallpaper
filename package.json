@@ -1,0 +1,71 @@
+{
+  "name": "dsh-wallpaper",
+  "version": "0.13.3",
+  "private": true,
+  "description": "把本机 Wallpaper Engine 已订阅并下载的壁纸用作 DeepSeek Harness 背景的只读插件。",
+  "homepage": "https://github.com/adcdeff/dsh-wallpaper#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adcdeff/dsh-wallpaper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adcdeff/dsh-wallpaper/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "wallpaper-engine",
+    "wallpaper"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "vendor",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "README.zh.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test --test-timeout=30000 test/*.test.js",
+    "check": "node scripts/check-syntax.js && node scripts/check-manifest.js",
+    "check:secrets": "node scripts/check-secrets.js",
+    "verify": "npm run check && npm run check:secrets && npm test"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.4.0-alpha.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

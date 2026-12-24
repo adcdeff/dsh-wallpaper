@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Wallpaper",
+    "description": "Open a draggable, resizable local wallpaper library from Wallpaper in the DSH sidebar and use subscribed, downloaded Wallpaper Engine projects as backgrounds, locally and read-only. Supports Scene, Web, Video and Image wallpapers, with transparency, veil, blur, alignment, theme colors and scheduled rotation. The plugin itself makes no external requests and never modifies Wallpaper Engine or desktop wallpaper settings. Scene scripts, Web scripts and Web network access stay off by default and require explicit per-wallpaper grants. Windows only."
+  }
+}
