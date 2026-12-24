@@ -14,7 +14,9 @@ export async function writeFile(file, contents) {
  * @returns {Promise<{ root: string, steam: string, workshop: string, ids: string[], stateFile: string }>}
  */
 export async function makeLibrary() {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-wallpaper-svc-'))
+  // Resolve 8.3 / junction aliases up front. The Host canonicalizes paths
+  // before serving them, and hosted Windows runners expose TEMP via RUNNER~1.
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-wallpaper-svc-')))
   const steam = path.join(root, 'steam')
   const workshop = path.join(steam, 'steamapps', 'workshop', 'content', '431960')
   const ids = ['101', '102', '103']

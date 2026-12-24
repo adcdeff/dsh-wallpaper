@@ -17,7 +17,9 @@ import {
 const tempRoots = []
 
 async function tempDir() {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-wallpaper-lib-'))
+  // GitHub's Windows runner exposes TEMP through an 8.3 alias (RUNNER~1).
+  // Keep fixture expectations canonical, matching the paths the Host returns.
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-wallpaper-lib-')))
   tempRoots.push(root)
   return root
 }

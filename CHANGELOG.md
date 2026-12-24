@@ -12,6 +12,7 @@
 - 纳入 5 张实际运行截图作为项目预览，并校验它们的 PNG 格式、尺寸、哈希与 README 链接。
 - 精简 DSH 插件列表使用的中英文描述，保留功能、默认权限与平台限制说明。
 - 发布包含完整运行文件的 `dsh-wallpaper-0.13.3.tgz`，无需安装期构建脚本。
+- 测试夹具在创建临时壁纸库时先规范化真实路径，修复 GitHub 托管 Windows Runner 上因 `RUNNER~1` 8.3 临时目录别名造成的 4 项路径断言差异；CI 使用 `actions/checkout@v5` 与 `actions/setup-node@v5`。
 
 ### 插件能力
 
