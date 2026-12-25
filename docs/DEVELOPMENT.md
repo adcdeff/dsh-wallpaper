@@ -1,4 +1,4 @@
-# dsh-wallpaper 0.13.3：开发与验证
+# dsh-wallpaper 0.13.4：开发与验证
 
 [返回项目说明](../README.md)
 
@@ -6,12 +6,12 @@
 
 - 适配目标：Windows DSH `0.4.0-alpha.1`；`engines.dsh: ^0.4.0-alpha.1`。插件独立校验与测试的 `engines.node` 为 `>=22`；当前 DSH `0.4.0-alpha.1` 宿主自身要求 Node `^24.22.3 || >=26.13.1`（实测运行时为 `v24.22.3`）。已按安装包核对 Host/Client API、slot、DOM 锚点与主题 token，自动化测试通过；本机运行态的 `cordis_inspect` 客户端槽位检查确认 `sidebar.panellist` 中的 `dsh-wallpaper` 与 `shell.overlay` 中的 `dsh-wallpaper.library` 占用项均为 `active`。
 - 无运行时 npm 依赖，无构建步骤；唯一第三方运行时代码是包内 MIT 许可的 WebWallGL `3.3.0`。
-- 默认关闭背景、默认无壁纸、无信任授权、无轮询；旧 `allowScripts: true` **不会**自动成为新授权。0.10.0 移除“浮层与插件窗口可读性”开关：DSH 原生及可识别的前景表面（菜单、弹窗、通知等）使用 DSH 原版表面，不随主界面透明度一起变透明，并修复打开确认框时标记被布局刷新清除的问题。0.11.0 修复 Web 校验放大与指纹盲区、保存期间滑杆回弹、WebWallGL 并发挂载堆积。0.12.0 完成 v0.11.0 独立复审整改。0.12.1 强制所有新增授权必须提交 expectedRev，补充草稿异步生命周期、8.3 别名、预览/背景 HTTP 与挂载回归，注册表探测使用绝对路径并补充 no-referrer 响应头。0.13.0 完善路径/重扫诊断、轮询输入草稿、错误码本地化、卡片 roving tabindex/方向键、详情/浮窗焦点恢复、aria-valuetext/describedby，并修复短错误文本被清空的问题。0.13.1 适配 DSH `0.4.0-alpha.1`：更新 `engines.dsh`，按新版主题校正 4 个浅色表面 token，并复核客户端 slot、目录选择与布局锚点。0.13.2 为设置弹窗滚动容器增加不透明主题底色、固定滚动条槽与 `overscroll-behavior:contain`。0.13.3 进一步为 `.dshw-modal-body` 强制独立合成层（`will-change:scroll-position`、`transform:translateZ(0)`、`contain:paint`）并关闭滚动锚定（`overflow-anchor:none`），解决 125% 缩放下底部持续的小幅重栅格化抖动；公开发布前补齐所有宿主 HTTP 错误码的本地化文案与未知错误兜底。
+- 默认关闭背景、默认无壁纸、无信任授权、无轮询；旧 `allowScripts: true` **不会**自动成为新授权。0.10.0 移除“浮层与插件窗口可读性”开关：DSH 原生及可识别的前景表面（菜单、弹窗、通知等）使用 DSH 原版表面，不随主界面透明度一起变透明，并修复打开确认框时标记被布局刷新清除的问题。0.11.0 修复 Web 校验放大与指纹盲区、保存期间滑杆回弹、WebWallGL 并发挂载堆积。0.12.0 完成 v0.11.0 独立复审整改。0.12.1 强制所有新增授权必须提交 expectedRev，补充草稿异步生命周期、8.3 别名、预览/背景 HTTP 与挂载回归，注册表探测使用绝对路径并补充 no-referrer 响应头。0.13.0 完善路径/重扫诊断、轮询输入草稿、错误码本地化、卡片 roving tabindex/方向键、详情/浮窗焦点恢复、aria-valuetext/describedby，并修复短错误文本被清空的问题。0.13.1 适配 DSH `0.4.0-alpha.1`：更新 `engines.dsh`，按新版主题校正 4 个浅色表面 token，并复核客户端 slot、目录选择与布局锚点。0.13.2 为设置弹窗滚动容器增加不透明主题底色、固定滚动条槽与 `overscroll-behavior:contain`。0.13.3 进一步为 `.dshw-modal-body` 强制独立合成层（`will-change:scroll-position`、`transform:translateZ(0)`、`contain:paint`）并关闭滚动锚定（`overflow-anchor:none`），解决 125% 缩放下底部持续的小幅重栅格化抖动；公开发布前补齐所有宿主 HTTP 错误码的本地化文案与未知错误兜底。0.13.4 仅更新公开文档与版本缓存查询键，不改变运行逻辑。
 - **不提供配置导出/导入**；只保留“仅壁纸 / 完整主题”外观预设。外观预设不会携带信任授权。
 
 ## 使用方法
 
-1. 在 DSH 的插件页启用本插件（`0.13.3`）；若刚更新而侧边栏尚未出现“壁纸”入口，重启 DSH 一次使新清单生效。
+1. 在 DSH 的插件页启用本插件（`0.13.4`）；若刚更新而侧边栏尚未出现“壁纸”入口，重启 DSH 一次使新清单生效。
 2. 点击侧边栏 **工作区上方** 的“壁纸”（折叠时为图标）打开浮窗。浮窗不切换当前会话，可拖动、可拖出 DSH 视口边缘（保留约 96×44 px 抓取区）、拖动右下角或聚焦手柄后用方向键缩放（`Shift` 加速、`Home` 复位）。无论上次在哪关闭，重新打开都回到默认居中位置与尺寸。
 3. 搜索标题/描述/标签或按名称排序，点卡片打开右侧详情。详情可单独保存：
    - 暂停动态壁纸；Scene/Web/Video/Image 按各自类型工作；

@@ -1,6 +1,6 @@
 {
   "name": "dsh-wallpaper",
-  "version": "0.13.3",
+  "version": "0.13.4",
   "private": true,
   "description": "把本机 Wallpaper Engine 已订阅并下载的壁纸用作 DeepSeek Harness 背景的只读插件。",
   "homepage": "https://github.com/adcdeff/dsh-wallpaper#readme",

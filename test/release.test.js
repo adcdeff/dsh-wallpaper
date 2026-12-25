@@ -44,7 +44,7 @@ describe('public release metadata', () => {
   })
 
   it('ships a complete, dependency-free DSH bundle manifest for the verified runtime', () => {
-    assert.equal(manifest.version, '0.13.3')
+    assert.equal(manifest.version, '0.13.4')
     assert.equal(manifest.private, true)
     assert.equal(manifest.type, 'module')
     assert.equal(manifest.license, 'MIT')
@@ -138,6 +138,34 @@ describe('public release metadata', () => {
         assert.ok(image[1].length >= 8, `${doc} must provide meaningful alt text for ${name}`)
       }
     }
+  })
+
+  it('states the AI-generated disclaimer, usage advice and boundaries in both READMEs', () => {
+    const zh = text('README.md')
+    const en = text('README.en.md')
+    const zhDisclaimer = '> **声明**：本插件由 **DeepSeek V4.1 Flash 1214** 制作（AI 生成）'
+    assert.ok(zh.includes(zhDisclaimer), 'Chinese README must identify the AI model and generated nature')
+    for (const phrase of ['按“现状”提供，不作任何明示或暗示担保', '安装和使用前请自行审查代码与配置', '任何损失由使用者自行承担', '无隶属或背书关系']) {
+      assert.ok(zh.includes(phrase), `Chinese disclaimer must include: ${phrase}`)
+    }
+    assert.match(zh, /## 效果、作用与边界/)
+    for (const label of ['**效果**', '**作用**', '**边界**']) assert.ok(zh.includes(`| ${label} |`), `Chinese scope table must include ${label}`)
+    assert.match(zh, /## 使用建议/)
+    assert.match(zh, /优先选择深色壁纸.*可读性更高/)
+    assert.match(zh, /亮色壁纸配合遮罩.*默认自动可读性遮罩.*默认额外遮罩强度/)
+    assert.ok(zh.indexOf(zhDisclaimer) < zh.indexOf('## 效果、作用与边界'), 'disclaimer should precede the scope section')
+
+    const enDisclaimer = '> **Disclaimer**: This plugin was created by **DeepSeek V4.1 Flash 1214** (AI-generated)'
+    assert.ok(en.includes(enDisclaimer), 'English README must identify the AI model and generated nature')
+    for (const phrase of ['on an “as is” basis, without warranties or guarantees of any kind', 'review the code and configuration before installing or using it', 'You are responsible for any loss', 'not affiliated with, sponsored by, or endorsed by']) {
+      assert.ok(en.includes(phrase), `English disclaimer must include: ${phrase}`)
+    }
+    assert.match(en, /## Effect, purpose and boundaries/)
+    for (const label of ['**Effect**', '**Purpose**', '**Boundaries**']) assert.ok(en.includes(`| ${label} |`), `English scope table must include ${label}`)
+    assert.match(en, /## Usage tips/)
+    assert.match(en, /Prefer dark wallpapers.*more readable/)
+    assert.match(en, /Use a veil with bright wallpapers.*默认自动可读性遮罩.*默认额外遮罩强度/)
+    assert.ok(en.indexOf(enDisclaimer) < en.indexOf('## Effect, purpose and boundaries'), 'English disclaimer should precede the scope section')
   })
 
   it('keeps relative documentation links valid', () => {

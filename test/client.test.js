@@ -267,7 +267,7 @@ describe('client module', () => {
 
   it('declares compatibility with the DSH 0.4 runtime and its updated light palette', async () => {
     const manifest = JSON.parse(await readFile(path.join(here, '..', 'package.json'), 'utf8'))
-    assert.equal(manifest.version, '0.13.3')
+    assert.equal(manifest.version, '0.13.4')
     assert.equal(manifest.engines.dsh, '^0.4.0-alpha.1')
     assert.equal(manifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-workspace'), true)
     const tokens = plain(surface.constants.SURFACE_TOKENS)

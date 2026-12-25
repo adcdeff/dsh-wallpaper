@@ -2,11 +2,29 @@
 
 English | [简体中文](README.md)
 
-Use wallpapers you have **subscribed to and downloaded** in your local Wallpaper Engine installation as backgrounds for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). This is a local-first, read-only DSH plugin: your wallpaper files stay where they are, nothing is downloaded as wallpaper content, and Steam, Wallpaper Engine and Windows desktop wallpaper settings are never modified.
+> **Disclaimer**: This plugin was created by **DeepSeek V4.1 Flash 1214** (AI-generated). The code and documentation are provided for reference only, on an “as is” basis, without warranties or guarantees of any kind, express or implied. AI-generated content may contain errors; review the code and configuration before installing or using it. You are responsible for any loss arising from use of this plugin. This project is not affiliated with, sponsored by, or endorsed by DeepSeek or Wallpaper Engine.
 
-**Version**: 0.13.3 · **Platform**: Windows · **Compatibility**: DSH 0.4.x (verified with `0.4.0-alpha.1`) · **Dependencies**: none at runtime, no build step
+Use wallpapers you have **subscribed to and downloaded** in your local Wallpaper Engine installation as the main background of [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). Local-first and read-only, with no runtime npm dependencies and no build step.
 
-> The package name, repository name and runtime identifier are all **`dsh-wallpaper`**. Simplified Chinese is the default project language; the plugin UI follows the DSH language setting and ships Chinese and English dictionaries.
+**Version** 0.13.4 · **Platform** Windows · **Compatibility** DSH 0.4.x (verified with `0.4.0-alpha.1`)
+
+The package name, repository name and runtime identifier are all `dsh-wallpaper`. Simplified Chinese is the default project language; the plugin UI follows the DSH language setting and ships Chinese and English dictionaries.
+
+## Effect, purpose and boundaries
+
+| Aspect | Summary |
+| --- | --- |
+| **Effect** | Places a local wallpaper behind the main DSH interface with adjustable veil, transparency, blur, alignment and theme colors. DSH's own and detectable foreground surfaces keep their original styling. |
+| **Purpose** | Browse, choose and schedule rotation of wallpapers you already subscribed to and downloaded in Wallpaper Engine without leaving DSH. It uses existing artwork read-only and is not a wallpaper downloader or editor. |
+| **Boundaries** | Windows and DSH 0.4.x only; requires a local Wallpaper Engine installation or manually added wallpaper folders. Scene/Web scripts are off by default and require explicit per-wallpaper grants; Web network access is a separate grant. Results are not guaranteed to be pixel-identical to the Wallpaper Engine desktop. |
+
+## Usage tips
+
+- **Prefer dark wallpapers**: dark, visually simple backgrounds cause less interference and make text more readable.
+- **Use a veil with bright wallpapers**: in the library's **设置** (Settings), turn on **默认自动可读性遮罩** (automatic readability veil) and increase **默认额外遮罩强度** (extra veil strength) as needed. For a single wallpaper, set its veil source to **仅此壁纸单独设置** (custom for this wallpaper) in its details.
+- **Avoid excessive transparency**: adjust the four transparency regions gradually to suit your reading habits; keep some surface color behind the sidebar and composer when the background is bright or busy.
+- **Pause animated wallpapers when needed**: animated, video and Web wallpapers use more GPU/CPU. Pause a single wallpaper from its details when you need to focus.
+- **Grant only what you need**: enable Scene/Web scripts only for trusted sources, and do not allow Web network access unless the wallpaper actually needs external resources.
 
 ## Preview
 
@@ -32,24 +50,9 @@ These previews show the installed `dsh-wallpaper` plugin. The wallpaper artwork 
 
 ![Starry sky and comet wallpaper behind the DSH workspace](docs/previews/05-starfall-background.png)
 
-## Features
-
-- **Local library**: discovers Steam, Wallpaper Engine Workshop and local projects, with optional manual Steam and extra wallpaper folders. Scanning is read-only and never uploads artwork.
-- **Four wallpaper types**: Scene, Web, Video and Image. Scene and Web wallpapers use the bundled WebWallGL renderer; Video and Image use native media. Live rendering falls back to a static preview on failure.
-- **Per-wallpaper controls**: pause, wallpaper color, alignment, zoom, free position, blur, veil source and veil strength.
-- **Global appearance and transparency**: `Wallpaper only` and `Full theme` presets, default veil controls, transparency for four interface regions (top bar, sidebar, composer, remaining background) and scheduled rotation.
-- **Theme colors from pixels**: Full theme extracts the dominant color from the rendered wallpaper and maps it to contrast-checked DSH accent tokens, falling back to the default accent when no safe color exists.
-- **Readable floating UI**: DSH's own and detectable foreground surfaces—menus, dialogs, popups, tooltips and toasts—keep the original DSH theme surfaces regardless of main-page transparency.
-- **Scripts off by default**: Scene scripts, Web scripts and Web network access are separate grants tied to each wallpaper's content revision. They expire when that content changes.
-
 ## Installation
 
-### Requirements
-
-- Windows (the only supported platform).
-- DeepSeek Harness 0.4.x; this release is verified with `0.4.0-alpha.1` and declares `engines.dsh: ^0.4.0-alpha.1`.
-- Node.js is supplied by the DSH runtime; the installed DSH `0.4.0-alpha.1` itself requires `^24.22.3 || >=26.13.1` (verified runtime: v24.22.3).
-- Wallpaper Engine installed and signed in, with subscribed and downloaded wallpapers; you can also add existing local projects as extra wallpaper folders.
+Requires Windows, DeepSeek Harness 0.4.x (verified with `0.4.0-alpha.1`; Node.js is supplied by DSH), and a local Wallpaper Engine installation signed in with subscribed and downloaded wallpapers. Existing local projects can also be added as extra folders.
 
 ### Install from GitHub
 
@@ -65,18 +68,13 @@ Or use the DSH CLI, replacing `desktop` with the profile you want:
 dsh plugin --profile desktop add github:adcdeff/dsh-wallpaper
 ```
 
-Restart DSH completely if the **Wallpaper** entry does not appear in the sidebar. A restart is also recommended after updating so that the new Host and Client halves take effect.
-
 ### Install the release package
 
-1. Open [Releases](https://github.com/adcdeff/dsh-wallpaper/releases/latest) and download `dsh-wallpaper-0.13.3.tgz`.
-2. Install it with the DSH CLI:
+Download `dsh-wallpaper-0.13.4.tgz` from [Releases](https://github.com/adcdeff/dsh-wallpaper/releases/latest), then run:
 
-   ```powershell
-   dsh plugin --profile desktop add .\dsh-wallpaper-0.13.3.tgz
-   ```
-
-3. Restart DSH. The package contains all runtime files and has no install-time build scripts.
+```powershell
+dsh plugin --profile desktop add .\dsh-wallpaper-0.13.4.tgz
+```
 
 ### Install from a source checkout
 
@@ -86,56 +84,38 @@ cd dsh-wallpaper
 dsh plugin --profile desktop add .
 ```
 
-You can also select the checkout as a local directory in the DSH Plugins page. Both the repository and release package include ready-to-run Host, Client, locale and renderer files; no build step is required.
+Both the checkout and release package include ready-to-run Host, Client, locale and renderer files; no build step is required. You can also select the checkout as a local directory in the DSH Plugins page. After installing or updating, restart DSH completely if the **Wallpaper** entry does not appear in the sidebar.
 
 ## Usage
 
-1. Click **壁纸** (Wallpaper) above Workspace in the DSH sidebar; when the sidebar is collapsed it appears as an icon. The overlay does not switch your current session. Drag its header to move it, double-click the header to reset its position, or drag the bottom-right grip and use the arrow keys to resize it.
-2. A fresh installation shows no wallpaper until you choose one. Open a card, review its details and click **设为背景** (Use as background). Per-wallpaper controls cover pause, color, alignment, zoom, blur, veil overrides and script grants.
-3. Open **设置** (Settings) in the library footer to control the background master switch, appearance preset, default veil, interface transparency, scheduled rotation and wallpaper locations.
-4. Click **选择** (Select) to enter multi-select mode. Choose wallpapers and click **轮询** (Rotation) to replace the rotation list, or **删除** (Delete) to hide selected wallpapers from the plugin's list without deleting files. **重新扫描** (Rescan) discovers local wallpapers again and clears locally removed entries.
-
-See [Development and verification](docs/DEVELOPMENT.md) for the detailed architecture, security boundaries and state format (in Simplified Chinese).
+1. Click **壁纸** (Wallpaper) above Workspace in the DSH sidebar; when collapsed it appears as an icon. The overlay does not switch your current session. Drag its header to move it, double-click to reset its position, or drag the bottom-right grip and use the arrow keys to resize it.
+2. A fresh installation shows no wallpaper until you choose one. Open a card, review its details and click **设为背景** (Use as background). In the details you can pause an animated wallpaper and adjust color, alignment, zoom, blur, veil and script grants.
+3. Open **设置** (Settings) in the library footer to control the background switch, appearance presets, default veil, four-region transparency, scheduled rotation (30 seconds to 24 hours) and wallpaper locations.
+4. Click **选择** (Select) for multi-select mode, then **轮询** (Rotation) to save a rotation list or **删除** (Delete) to hide entries from the plugin's list only. **重新扫描** (Rescan) discovers local wallpapers again.
 
 ## Security and privacy
 
-- **Read-only access**: the plugin does not write to Steam, Wallpaper Engine or wallpaper folders, and never changes desktop wallpaper settings. Manage subscriptions and downloaded projects in Steam or Wallpaper Engine.
-- **Scripts denied by default**: Scene and Web wallpapers start as still frames or static previews. Each grant is confirmed per wallpaper and bound to the exact content revision being executed; it becomes stale when that content changes, is rescanned or is removed.
-- **Separate Web network grant**: even after Web scripts are allowed, access stays local by default and restricted Web documents receive a local-only CSP. External APIs or CDNs require a separate network grant for a trusted wallpaper.
-- **Local state only**: interface settings, appearance preferences, rotation progress, hidden entries and explicit grants are stored at `%USERPROFILE%\.dsh\dsh-wallpaper\state-<profile>.json` by default. No wallpaper media or credentials are stored there.
-- **No requests from the plugin itself**: no telemetry, downloads, remote fonts or cloud sync. An explicitly authorized third-party Web wallpaper script can make its own network requests; that behavior belongs to the wallpaper.
-- **Not a strong sandbox**: Scene scripts run in the DSH page context with a variable-shadowing layer rather than strong isolation. Grant scripts only to wallpaper sources you trust. The CSP is defense in depth, not a proof of absolute isolation.
-
-Turning off the background or disabling the plugin stops wallpaper rendering. Appearance presets and visual settings never carry script grants.
+- **Read-only access and local state**: the plugin never writes to Steam, Wallpaper Engine, wallpaper folders or desktop wallpaper settings. It stores settings, appearance preferences, rotation progress, hidden entries and grants locally at `%USERPROFILE%\.dsh\dsh-wallpaper\state-<profile>.json`, with no wallpaper media or credentials.
+- **Scripts and network denied by default**: Scene/Web scripts require explicit per-wallpaper confirmation and are bound to the content revision; grants expire when content changes, is rescanned or removed. Web scripts stay restricted to local resources by a local-only CSP unless network access is granted separately.
+- **Not a strong sandbox**: Scene scripts run in the DSH page context with a variable-shadowing layer. Grant scripts only to trusted sources; the CSP is defense in depth, not a proof of absolute isolation.
 
 ## Compatibility and limitations
 
-- Windows only. Auto-discovery depends on local Steam and Wallpaper Engine layouts; you can supply paths or extra wallpaper folders manually when discovery is incomplete.
-- The plugin targets current DSH slots, DOM anchors and theme tokens. A future DSH release may require an update.
-- Web wallpapers with linked directories, excessive files or code size, or very deep nesting remain usable as static previews but cannot receive script grants.
-- WebWallGL has no public mount-cancel API. In the rare case where an old mount never settles, the newest target shows a static preview until the bounded timeout; no second live rendering context is started.
-- Overlay protection relies on DSH theme tokens and standard dialog/menu semantics. Third-party overlays with hard-coded transparency, custom gradients or non-standard structure may not be detected automatically.
-- Local color, blur, veil and alignment effects are not guaranteed to be pixel-identical to the Wallpaper Engine desktop, and theme colors only affect DSH accent tokens used by the plugin.
-- This is a community project with no affiliation or endorsement from DeepSeek or Wallpaper Engine. Wallpaper artwork shown in previews belongs to its respective creators; respect their licenses when using wallpapers.
+- Windows only. The plugin relies on current DSH slots, DOM anchors and theme tokens; a future DSH release may require an update.
+- Some Web wallpapers with linked directories, excessive file or code size, or very deep nesting remain static previews only and cannot receive script grants. Third-party overlays with hard-coded transparency, custom gradients or non-standard structure may not be detected automatically.
+- Color, blur, veil and alignment are local DSH effects and are not guaranteed to be pixel-identical to the Wallpaper Engine desktop; theme colors only affect DSH accent tokens used by the plugin. The plugin itself makes no external requests and has no telemetry or downloads; authorized third-party Web wallpaper scripts may make their own network requests, and you are responsible for their behavior and artwork licenses.
 
 ## Development and verification
 
-The manifest declares `engines.node: >=22`, and standalone checks and tests can run on Node.js 22 or newer. The full DSH 0.4.0-alpha.1 host itself requires `^24.22.3 || >=26.13.1`; do not confuse the plugin's test floor with the host requirement. There are no third-party runtime dependencies, so tests run without installing packages.
+The manifest declares `engines.node: >=22`, and standalone checks and tests can run on Node.js 22 or newer. The full DSH 0.4.0-alpha.1 host itself requires `^24.22.3 || >=26.13.1` (verified runtime: v24.22.3); do not confuse the two. There are no third-party runtime dependencies, so you can run:
 
 ```powershell
 npm run verify
 npm pack --dry-run
 ```
 
-- `npm run check` validates JavaScript syntax, JSON, the package manifest, DSH bundle entries and local metadata assets.
-- `npm run check:secrets` scans text files for accidentally committed tokens or private keys.
-- `npm test` runs the full automated suite, including release manifest checks, preview dimensions and hashes, and local README link checks.
-- [Development and verification](docs/DEVELOPMENT.md) and [CHANGELOG.md](CHANGELOG.md) contain the detailed technical notes (in Simplified Chinese).
-
-The [CI workflow](.github/workflows/ci.yml) runs these checks on Windows with Node.js 22 and 24. Node 22 only exercises the plugin's declared floor; it is not a supported runtime for the full DSH host.
+`npm run verify` runs syntax, JSON and manifest checks, the secret scan and the full automated suite (including the AI disclaimer, preview hashes and error-code localization). The [CI workflow](.github/workflows/ci.yml) repeats these checks on Windows with Node.js 22 and 24; Node 22 only exercises the plugin's declared floor and is not a supported runtime for the full DSH host. See [Development and verification](docs/DEVELOPMENT.md) and [CHANGELOG.md](CHANGELOG.md) for details (in Simplified Chinese).
 
 ## License
 
-[MIT](LICENSE) © 2026 dsh-wallpaper contributors
-
-The bundled WebWallGL 3.3.0 is also distributed under the MIT License; see [vendor/WebWallGL-LICENSE-MIT.txt](vendor/WebWallGL-LICENSE-MIT.txt).
+[MIT](LICENSE) © 2026 dsh-wallpaper contributors. The bundled WebWallGL 3.3.0 is also distributed under the MIT License; see [vendor/WebWallGL-LICENSE-MIT.txt](vendor/WebWallGL-LICENSE-MIT.txt).
