@@ -35,7 +35,7 @@ window.__ModuleLoader__.load({
       trust: '/dsh-wallpaper/trust',
       remove: '/dsh-wallpaper/remove',
       rescan: '/dsh-wallpaper/rescan',
-      vendor: '/dsh-wallpaper/vendor/webwallgl.js?v=3.3.0-0.13.4',
+      vendor: '/dsh-wallpaper/vendor/webwallgl.js?v=3.3.0-0.13.5',
       asset: '/dsh-wallpaper/asset/',
       health: '/dsh-wallpaper/health',
       storageRetry: '/dsh-wallpaper/storage-retry',

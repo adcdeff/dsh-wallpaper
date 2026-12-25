@@ -44,7 +44,7 @@ describe('public release metadata', () => {
   })
 
   it('ships a complete, dependency-free DSH bundle manifest for the verified runtime', () => {
-    assert.equal(manifest.version, '0.13.4')
+    assert.equal(manifest.version, '0.13.5')
     assert.equal(manifest.private, true)
     assert.equal(manifest.type, 'module')
     assert.equal(manifest.license, 'MIT')
@@ -153,6 +153,10 @@ describe('public release metadata', () => {
     assert.match(zh, /## 使用建议/)
     assert.match(zh, /优先选择深色壁纸.*可读性更高/)
     assert.match(zh, /亮色壁纸配合遮罩.*默认自动可读性遮罩.*默认额外遮罩强度/)
+    assert.match(zh, /如果终端可以直接运行 `dsh`（需另行安装 DSH CLI 并加入 PATH）/)
+    assert.match(zh, /使用 DSH Desktop 且终端提示找不到 `dsh`.*直接使用上方“添加插件”/)
+    assert.match(zh, /在终端可运行 `dsh` 的环境中执行/)
+    assert.match(zh, /最后一条命令同样需要终端可直接运行 `dsh`/)
     assert.ok(zh.indexOf(zhDisclaimer) < zh.indexOf('## 效果、作用与边界'), 'disclaimer should precede the scope section')
 
     const enDisclaimer = '> **Disclaimer**: This plugin was created by **DeepSeek V4.1 Flash 1214** (AI-generated)'
@@ -165,6 +169,10 @@ describe('public release metadata', () => {
     assert.match(en, /## Usage tips/)
     assert.match(en, /Prefer dark wallpapers.*more readable/)
     assert.match(en, /Use a veil with bright wallpapers.*默认自动可读性遮罩.*默认额外遮罩强度/)
+    assert.match(en, /If the `dsh` command works in your terminal.*installed separately and on PATH/)
+    assert.match(en, /Using DSH Desktop but see `dsh` is not recognized.*Use Add plugin above/)
+    assert.match(en, /On a machine where `dsh` works in the terminal/)
+    assert.match(en, /The last command also requires `dsh` in the terminal/)
     assert.ok(en.indexOf(enDisclaimer) < en.indexOf('## Effect, purpose and boundaries'), 'English disclaimer should precede the scope section')
   })
 

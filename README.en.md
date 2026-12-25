@@ -6,7 +6,7 @@ English | [简体中文](README.md)
 
 Use wallpapers you have **subscribed to and downloaded** in your local Wallpaper Engine installation as the main background of [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). Local-first and read-only, with no runtime npm dependencies and no build step.
 
-**Version** 0.13.4 · **Platform** Windows · **Compatibility** DSH 0.4.x (verified with `0.4.0-alpha.1`)
+**Version** 0.13.5 · **Platform** Windows · **Compatibility** DSH 0.4.x (verified with `0.4.0-alpha.1`)
 
 The package name, repository name and runtime identifier are all `dsh-wallpaper`. Simplified Chinese is the default project language; the plugin UI follows the DSH language setting and ships Chinese and English dictionaries.
 
@@ -56,25 +56,29 @@ Requires Windows, DeepSeek Harness 0.4.x (verified with `0.4.0-alpha.1`; Node.js
 
 ### Install from GitHub
 
-In DSH, open **Plugins**, choose to add a plugin, and enter:
+In DSH, open **Plugins**, choose **Add plugin**, and enter:
 
 ```text
 github:adcdeff/dsh-wallpaper
 ```
 
-Or use the DSH CLI, replacing `desktop` with the profile you want:
+If the `dsh` command works in your terminal (DSH CLI must be installed separately and on PATH), you can also run (replacing `desktop` with the profile you want):
 
 ```powershell
 dsh plugin --profile desktop add github:adcdeff/dsh-wallpaper
 ```
 
+> Using DSH Desktop but see `dsh` is not recognized? Use Add plugin above; no command line is needed.
+
 ### Install the release package
 
-Download `dsh-wallpaper-0.13.4.tgz` from [Releases](https://github.com/adcdeff/dsh-wallpaper/releases/latest), then run:
+Download `dsh-wallpaper-0.13.5.tgz` from [Releases](https://github.com/adcdeff/dsh-wallpaper/releases/latest). On a machine where `dsh` works in the terminal, run:
 
 ```powershell
-dsh plugin --profile desktop add .\dsh-wallpaper-0.13.4.tgz
+dsh plugin --profile desktop add .\dsh-wallpaper-0.13.5.tgz
 ```
+
+If `dsh` is unavailable, use the GitHub installation above.
 
 ### Install from a source checkout
 
@@ -84,7 +88,7 @@ cd dsh-wallpaper
 dsh plugin --profile desktop add .
 ```
 
-Both the checkout and release package include ready-to-run Host, Client, locale and renderer files; no build step is required. You can also select the checkout as a local directory in the DSH Plugins page. After installing or updating, restart DSH completely if the **Wallpaper** entry does not appear in the sidebar.
+The last command also requires `dsh` in the terminal. If it is unavailable, select the cloned directory from the DSH Plugins page instead. Both the checkout and release package include ready-to-run Host, Client, locale and renderer files; no build step is required. After installing or updating, restart DSH completely if the **Wallpaper** entry does not appear in the sidebar.
 
 ## Usage
 

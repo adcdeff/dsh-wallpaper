@@ -6,7 +6,7 @@
 
 把本机 Wallpaper Engine **已订阅并下载**的壁纸，用作 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 的主界面背景。本地优先、只读，无运行时 npm 依赖、无需构建。
 
-**版本** 0.13.4 · **平台** Windows · **适配** DSH 0.4.x（已验证 `0.4.0-alpha.1`）
+**版本** 0.13.5 · **平台** Windows · **适配** DSH 0.4.x（已验证 `0.4.0-alpha.1`）
 
 包名、仓库名与运行时标识均为 `dsh-wallpaper`。默认文档为简体中文；插件界面跟随 DSH 语言设置，提供中文和英文。
 
@@ -56,25 +56,29 @@
 
 ### 从 GitHub 安装
 
-在 DSH 的 **插件** 页面添加插件并输入：
+在 DSH 的 **插件** 页面点击“添加插件”，输入：
 
 ```text
 github:adcdeff/dsh-wallpaper
 ```
 
-也可使用 DSH CLI（将 `desktop` 换为目标 profile）：
+如果终端可以直接运行 `dsh`（需另行安装 DSH CLI 并加入 PATH），也可以执行（将 `desktop` 换为目标 profile）：
 
 ```powershell
 dsh plugin --profile desktop add github:adcdeff/dsh-wallpaper
 ```
 
+> 使用 DSH Desktop 且终端提示找不到 `dsh`？请直接使用上方“添加插件”，无需命令行。
+
 ### 从 Release 安装包安装
 
-从 [Releases](https://github.com/adcdeff/dsh-wallpaper/releases/latest) 下载 `dsh-wallpaper-0.13.4.tgz`，然后执行：
+从 [Releases](https://github.com/adcdeff/dsh-wallpaper/releases/latest) 下载 `dsh-wallpaper-0.13.5.tgz`。在终端可运行 `dsh` 的环境中执行：
 
 ```powershell
-dsh plugin --profile desktop add .\dsh-wallpaper-0.13.4.tgz
+dsh plugin --profile desktop add .\dsh-wallpaper-0.13.5.tgz
 ```
+
+如果终端没有 `dsh`，请使用上方的 GitHub 安装方式。
 
 ### 从本地源码安装
 
@@ -84,7 +88,7 @@ cd dsh-wallpaper
 dsh plugin --profile desktop add .
 ```
 
-源码目录与 Release 包均包含可直接运行的 Host、Client、语言资源和内置渲染器，无需构建。也可在 DSH 插件页面选择本地目录。安装或更新后，若侧边栏未出现“壁纸”入口，请完整退出并重启 DSH。
+最后一条命令同样需要终端可直接运行 `dsh`；若终端没有该命令，可在 DSH 插件页面选择克隆后的本地目录。源码目录与 Release 包均包含可直接运行的 Host、Client、语言资源和内置渲染器，无需构建。安装或更新后，若侧边栏未出现“壁纸”入口，请完整退出并重启 DSH。
 
 ## 使用
 
